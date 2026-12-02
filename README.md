@@ -93,7 +93,7 @@ Claude reaches your systems the same way a developer would: with CLI tools, HTTP
 Built-in helpers for GCP:
 
 - **Logs and Cloud Run.** `READ_PROJECTS` in `site.env` lists the projects where the worker's service account gets `logging.viewer`, `run.viewer` and `monitoring.viewer`.
-- **Cloud SQL.** `DB_INSTANCES` (in `PROJECT`) gives the worker's service account IAM sign-in on those instances and creates its database user. Grant read access on each database with `psql -v dbuser=threadwright-worker@<project>.iam -v schemas=public,app -f deploy/db-readonly-grants.sql`. `DB_PROXIES="dev=5433=<project>:<region>:<instance>"` makes `bootstrap.sh worker` run a Cloud SQL proxy per entry on `127.0.0.1:<port>`; point `DEV_DB_URL` at it.
+- **Cloud SQL.** `DB_INSTANCES` (in `PROJECT`) gives the worker's service account IAM sign-in on those instances and creates its database user. Grant read access on each database with `psql -v dbuser=threadwright-worker@<project>.iam -v schemas=public,app -f deploy/db-readonly-grants.sql`. `DB_PROXIES="dev=6433=<project>:<region>:<instance>"` makes `bootstrap.sh worker` run a Cloud SQL proxy per entry on `127.0.0.1:<port>`; point `DEV_DB_URL` at it. Pick ports your repos' local Docker stacks do not publish (5432-5434 often are): a test stack that cannot bind its port may end up talking to the proxy, that is, the real database.
 
 ## Session pages
 
